@@ -1,0 +1,157 @@
+=== Cell 1 ===
+✅ Library berhasil diimpor dan tema visualisasi premium telah diaktifkan!
+
+
+=== Cell 3 ===
+Ukuran Dataset: 180519 baris, 53 kolom
+
+
+=== Cell 3 ===
+       Type  Days for shipping (real)  Days for shipment (scheduled)  \
+0     DEBIT                         3                              4   
+1  TRANSFER                         5                              4   
+2      CASH                         4                              4   
+3     DEBIT                         3                              4   
+4   PAYMENT                         2                              4   
+
+   Benefit per order  Sales per customer   Delivery Status  \
+0          91.250000          314.640015  Advance shipping   
+1        -249.089996          311.359985     Late delivery   
+2        -247.779999          309.720001  Shipping on time   
+3          22.860001          304.809998  Advance shipping   
+4         134.210007          298.250000  Advance shipping   
+
+   Late_delivery_risk  Category Id   Category Name Customer City  ...  \
+0                   0           73  Sporting Goods        Caguas  ...   
+1                   1           73  Sporting Goods        Caguas  ...   
+2                   0           73  Sporting Goods      San Jose  ...   
+3                   0           73  Sporting Goods   Los Angeles  ...   
+4                   0           73  Sporting Goods        Caguas  ...   
+
+  Order Zipcode Product Card Id Product Category Id  Product Description  \
+0           NaN            1360                  73                  NaN   
+1           NaN            1360                  73                  NaN   
+2           NaN            1360                  73                  NaN   
+3           NaN            1360                  73                  NaN   
+4           NaN            1360                  73                  NaN   
+
+                                  Product Image  Product Name Product Price  \
+0  http://images.acmesports.sports/Smart+watch   Smart watch         327.75   
+1  http://images.acmesports.sports/Smart+watch   Smart watch         327.75   
+2  http://images.acmesports.sports/Smart+watch   Smart watch         327.75   
+3  http://images.acmesports.sports/Smart+watch   Smart watch         327.75   
+4  http://images.acmesports.sports/Smart+watch   Smart watch         327.75   
+
+  Product Status shipping date (DateOrders)   Shipping Mode  
+0              0             2/3/2018 22:56  Standard Class  
+1              0            1/18/2018 12:27  Standard Class  
+2              0            1/17/2018 12:06  Standard Class  
+3              0            1/16/2018 11:45  Standard Class  
+4              0            1/15/2018 11:24  Standard Class  
+
+[5 rows x 53 columns]
+
+=== Cell 4 ===
+Kolom dengan missing values:
+Customer Lname              8
+Customer Zipcode            3
+Order Zipcode          155679
+Product Description    180519
+dtype: int64
+
+
+=== Cell 4 ===
+order date (DateOrders)          datetime64[ns]
+shipping date (DateOrders)       datetime64[ns]
+Days for shipping (real)                  int64
+Days for shipment (scheduled)             int64
+dtype: object
+
+=== Cell 6 ===
+C:\Users\HP\AppData\Local\Temp\ipykernel_17620\2227015197.py:4: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  ax = sns.barplot(x=pay_counts.index, y=pay_counts.values, palette='Blues_r')
+
+
+=== Cell 6 ===
+<Figure size 1000x500 with 1 Axes>
+
+=== Cell 8 ===
+C:\Users\HP\AppData\Local\Temp\ipykernel_17620\3901805720.py:7: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  ax = sns.barplot(x='Shipping Mode', y='Late_delivery_risk', data=late_by_mode, palette='Reds_r')
+
+
+=== Cell 8 ===
+<Figure size 1000x600 with 1 Axes>
+
+=== Cell 9 ===
+C:\Users\HP\AppData\Local\Temp\ipykernel_17620\470400936.py:7: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  ax = sns.barplot(x='Market', y='Late_delivery_risk', data=late_by_market, palette='flare')
+
+
+=== Cell 9 ===
+<Figure size 1200x600 with 1 Axes>
+
+=== Cell 11 ===
+<Figure size 1400x700 with 1 Axes>
+
+=== Cell 12 ===
+💡 Insight: Terlihat adanya korelasi negatif yang kuat. Memberikan diskon yang terlalu tinggi (>20%) berpotensi besar menurunkan profit ratio hingga bernilai negatif (menyebabkan kerugian bersih).
+
+
+=== Cell 12 ===
+<Figure size 1000x600 with 1 Axes>
+
+=== Cell 14 ===
+C:\Users\HP\AppData\Local\Temp\ipykernel_17620\1896032458.py:2: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.boxplot(x='Customer Segment', y='Sales per customer', data=df, palette='Set2')
+
+
+=== Cell 14 ===
+<Figure size 1000x600 with 1 Axes>
+
+=== Cell 16 ===
+Data berhasil dipisah dan diskalakan!
+Ukuran X_train: (144415, 11), Ukuran X_test: (36104, 11)
+
+
+=== Cell 18 ===
+=== LAPORAN EVALUASI RANDOM FOREST CLASSIFIER ===
+
+              precision    recall  f1-score   support
+
+           0       0.62      0.86      0.72     16308
+           1       0.83      0.56      0.67     19796
+
+    accuracy                           0.70     36104
+   macro avg       0.72      0.71      0.69     36104
+weighted avg       0.74      0.70      0.69     36104
+
+Nilai ROC AUC Score: 0.7400
+
+
+=== Cell 19 ===
+<Figure size 1600x600 with 3 Axes>
+
+=== Cell 21 ===
+C:\Users\HP\AppData\Local\Temp\ipykernel_17620\2850950513.py:12: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `y` variable to `hue` and set `legend=False` for the same effect.
+
+  ax = sns.barplot(x='Importance', y='Feature', data=feat_importances, palette='viridis')
+
+
+=== Cell 21 ===
+<Figure size 1000x600 with 1 Axes>
+
